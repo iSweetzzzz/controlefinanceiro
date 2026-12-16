@@ -205,6 +205,22 @@
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
           Cartões &amp; Metas
         </button>
+        <button data-tab="forecast" onclick="App.switchTab('forecast')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18M5 15l5-5 4 4 6-8"/></svg>
+          Projeção Financeira
+        </button>
+        <button data-tab="calendar" onclick="App.switchTab('calendar')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5h2m4 0h2"/></svg>
+          Calendário Financeiro
+        </button>
+        <button data-tab="recurring" onclick="App.switchTab('recurring')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4m14-1v3a2 2 0 0 1-2 2H3"/></svg>
+          Despesas Recorrentes
+        </button>
+        <button data-tab="debts" onclick="App.switchTab('debts')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h5"/></svg>
+          Dívidas e Financiamentos
+        </button>
         <button data-tab="settings" onclick="App.switchTab('settings')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           Configurações
@@ -297,6 +313,8 @@
               <p id="kpi-savings-yield" class="text-[11px] text-sky-100 mt-1">Rendimento acumulado: R$ 0,00</p>
             </div>
           </div>
+
+          <div id="planner-dashboard" class="space-y-4"></div>
 
           <!-- Meus Bancos -->
           <div>
@@ -765,6 +783,18 @@
         <!-- =============================================================== -->
         <!-- ABA 8: CONFIGURAÇÕES, SEGURANÇA & BACKUP                         -->
         <!-- =============================================================== -->
+        <section id="view-forecast" class="tab-view hidden space-y-5 animate-fade">
+          <div id="planner-forecast"></div>
+        </section>
+        <section id="view-calendar" class="tab-view hidden space-y-5 animate-fade">
+          <div id="planner-calendar"></div>
+        </section>
+        <section id="view-recurring" class="tab-view hidden space-y-5 animate-fade">
+          <div id="planner-recurring"></div>
+        </section>
+        <section id="view-debts" class="tab-view hidden space-y-5 animate-fade">
+          <div id="planner-debts"></div>
+        </section>
         <section id="view-settings" class="tab-view hidden space-y-5 animate-fade">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <!-- Perfil & Detecção de Transferência Própria -->
@@ -836,9 +866,9 @@
           <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
           Extrato
         </button>
-        <button data-mobile-tab="salaries" onclick="App.switchTab('salaries')" class="mobile-nav-item flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500">
+        <button data-mobile-tab="forecast" onclick="App.switchTab('forecast')" class="mobile-nav-item flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500">
           <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          Salários
+          Previsão
         </button>
         <button data-mobile-tab="savings" onclick="App.switchTab('savings')" class="mobile-nav-item flex flex-col items-center justify-center py-1 text-[10px] font-bold text-slate-500">
           <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg>
@@ -1082,6 +1112,17 @@
   <!-- ===================================================================== -->
   <!-- LÓGICA PRINCIPAL DA APLICAÇÃO + FIREBASE FIRESTORE (SDK v10.12.2)      -->
   <!-- ===================================================================== -->
+  <dialog id="planner-payment-dialog" class="w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-5 shadow-2xl backdrop:bg-slate-950/60">
+    <form id="planner-payment-form" class="space-y-3">
+      <h3 class="font-extrabold text-lg">Registrar pagamento</h3>
+      <div id="planner-payment-body" class="space-y-3"></div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById('planner-payment-dialog').close()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Cancelar</button>
+        <button class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Confirmar registro</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="planner.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1207,6 +1248,7 @@
         upcomingPayments: [],
         invoicePayments: [],
         budgets: [],
+        planner: FinPlanner.empty(),
         importPreview: [],
         salaryDateOverrides: {},
         charts: {},
@@ -1417,6 +1459,7 @@
           upcomingPayments: state.upcomingPayments,
           invoicePayments: state.invoicePayments,
           budgets: state.budgets,
+          planner: state.planner,
           updatedAt: nowTs
         };
         state.cloud.lastSavedAt = nowTs;
@@ -1436,6 +1479,7 @@
           state.upcomingPayments = [];
           state.invoicePayments = [];
           state.budgets = [];
+          state.planner = FinPlanner.empty();
           return;
         }
         const p = vault.profile || {};
@@ -1458,6 +1502,7 @@
         state.upcomingPayments = Array.isArray(vault.upcomingPayments) ? vault.upcomingPayments : [];
         state.invoicePayments = Array.isArray(vault.invoicePayments) ? vault.invoicePayments : [];
         state.budgets = Array.isArray(vault.budgets) ? vault.budgets : [];
+        state.planner = FinPlanner.normalize(vault.planner);
       }
 
       // =====================================================================
@@ -1661,14 +1706,14 @@
           state.profile.banks[0] || { id: 'outro', name: 'Banco', color: '#475569', accent: '#ffffff', initialBalance: 0 };
       }
 
-      function computeBankBalances() {
+      function computeBankBalances(cutoffDate) {
         const balances = {};
         const zeroCashBanks = new Set(['nubank', 'mercadopago', 'inter', 'next']);
         state.profile.banks.forEach(function (b) {
           balances[b.id] = zeroCashBanks.has(b.id) ? 0 : (Number(b.initialBalance) || 0);
         });
 
-        const orderedTxs = state.transactions.slice().sort(function (a, b) {
+        const orderedTxs = state.transactions.filter(function(t) { return !cutoffDate || (t.date || '') <= cutoffDate; }).sort(function (a, b) {
           return (a.date || '').localeCompare(b.date || '') || (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0);
         });
 
@@ -1921,6 +1966,11 @@
             { id: 'u1', description: 'Corte de cabelo (Barbearia)', amount: 45, purchaseDate: getTodayISO(), dueDate: addMonthsToDateISO(getTodayISO(), 0), bankId: 'nubank', method: 'Pix', status: 'pending' },
             { id: 'u2', description: 'Academia / Mensalidade', amount: 110, purchaseDate: ym + '-01', dueDate: ym + '-20', bankId: 'bb', method: 'Pix', status: 'pending' }
           ],
+          planner: {
+            recurring: [{id:'demo-internet',name:'Internet residencial',amount:99.90,start:ym+'-01',day:25,end:'',bankId:'bb',category:'Moradia'}],
+            debts: [{id:'demo-car',name:'Financiamento do carro (exemplo)',amount:750,start:ym+'-01',count:12,priorPaid:0,bankId:'bb'}],
+            extraExpense: 200
+          },
           budgets: [
             { category: 'Alimentação', limit: 900 },
             { category: 'Transporte', limit: 350 },
@@ -2706,6 +2756,7 @@
         renderUpcomingTab();
         renderCardsAndBudgets();
         renderSettingsTab();
+        financialPlanner.render();
         if (state.activeTab === 'charts') {
           renderChartsTab();
         }
@@ -2767,7 +2818,17 @@
       // =====================================================================
       // 10. CONTROLADORES PÚBLICOS (window.App)
       // =====================================================================
+      const financialPlanner = FinPlanner.createFinancialPlanner({
+        state, formatBRL, formatDateBR, escapeHTML, calculateSalarySchedule, getInvoiceMetricsForBank,
+        getTodayISO, computeBankBalances, persistCurrentVault, renderAll, showToast, showConfirm,
+        setMonth: function(ym) { window.App.setSelectedMonth(ym); }
+      });
+
       const TAB_TITLES = {
+        forecast: 'Projeção Financeira',
+        calendar: 'Calendário Financeiro',
+        recurring: 'Despesas Recorrentes',
+        debts: 'Dívidas e Financiamentos',
         dashboard: 'Visão Geral',
         transactions: 'Lançamentos',
         salaries: 'Salários (Calendário Útil BR)',
@@ -3441,6 +3502,7 @@
               upcomingPayments: state.upcomingPayments,
               invoicePayments: state.invoicePayments,
               budgets: state.budgets,
+              planner: state.planner,
               updatedAt: Date.now()
             }
           };
